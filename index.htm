@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Довідник JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <img id="flying-bug" src="https://cdn-icons-png.flaticon.com/512/814/814466.png" alt="Bug">
+
+    <header>
+        <div class="logo">JS-Довідник</div>
+        <div id="top-clock">00:00:00</div>
+    </header>
+
+    <main>
+        <h1>Основи динамічного HTML та JavaScript</h1>
+        
+        <section class="lesson-card">
+            <h2>1. Робота з об'єктною моделлю документа (DOM)</h2>
+            <p>Об'єктна модель (DOM) — це представлення HTML-документа у вигляді дерева тегів. За допомогою JS ми можемо знаходити ці теги та змінювати їх властивості.</p>
+            <p>Наприклад, ми можемо масово змінити стилі всіх абзаців на сторінці. Це корисно для створення налаштувань читабельності.</p>
+            
+            <button class="action-btn" onclick="normalizeParagraphs()">Нормалізувати текст (15px)</button>
+            <button class="action-btn outline" onclick="resetParagraphs()">Повернути як було</button>
+        </section>
+
+        <section class="lesson-card">
+            <h2>2. Динамічна зміна контенту</h2>
+            <p>JavaScript дозволяє не тільки змінювати стилі, але й сам текст усередині тегів. Ось приклад коду. Якщо вам погано видно, ви можете налаштувати відображення нижче.</p>
+            
+            <div class="code-snippet" id="demo-text">console.log("Hello, World!");</div>
+            
+            <button class="action-btn" onclick="customizeSnippet('console.log(&quot;Hello, World!&quot;);', '24px')">Збільшити шрифт тексту</button>
+            <button class="action-btn outline" onclick="resetSnippet()">Скинути розмір</button>
+        </section>
+
+        <section class="lesson-card">
+            <h2>3. Таймери та анімації (setInterval / setTimeout)</h2>
+            <p>Ви напевно помітили жука, що постійно стрибає по екрану. Це наочна демонстрація функції <code>setInterval</code>, яка щосекунди змінює його координати.</p>
+            <p>Також таймери використовуються для плавних ефектів. Наприклад, для закриття сповіщень:</p>
+            
+            <div id="hint-box" class="alert-box">
+                <strong>Секретна підказка:</strong> Таймери працюють у мілісекундах. 1000 мс = 1 секунда.
+                <br>
+                <button class="small-btn" onclick="fadeOutHint()">Я запам'ятав, сховати</button>
+            </div>
+            <button class="action-btn outline" onclick="resetHint()">Повернути підказку на місце</button>
+        </section>
+
+        <section class="lesson-card">
+            <h2>4. Події (Events) та обробники</h2>
+            <p>Браузер постійно відстежує дії користувача: рух миші, кліки, натискання клавіш. Ось інтерактивний приклад відстеження стану периферійних пристроїв:</p>
+            
+            <div id="tracker-box" class="code-snippet">
+                Рухай мишкою та натискай клавіші!<br>
+                Координати: X=0, Y=0 | Клавіша: немає
+            </div>
+
+            <p>Також події дозволяють створювати динамічні елементи інтерфейсу, які автоматично підлаштовуються під розміри вікна:</p>
+            <button id="tooltip-btn" class="action-btn">Натисни для підказки</button>
+            <div id="smart-tooltip" class="tooltip-box">Я розумна підказка! Клікни будь-де, щоб я зникла.</div>
+        </section>
+
+        <section class="lesson-card">
+            <h2>5. Збереження даних (Cookie)</h2>
+            <p>Завдяки Cookie ми можемо запам'ятовувати вибір користувача навіть після закриття вкладки. Змініть розмір цього тексту і перезавантажте сторінку!</p>
+            
+            <div id="cookie-text" style="font-size: 16px;">Цей текст пам'ятає свій розмір завдяки Cookie.</div>
+            <button class="action-btn" onclick="changeFontSize(2)">A+ (Збільшити)</button>
+            <button class="action-btn outline" onclick="changeFontSize(-2)">A- (Зменшити)</button>
+        </section>
+
+        <section class="lesson-card">
+            <h2>6. Цикли та генерація HTML (Календар)</h2>
+            <p>За допомогою циклів JavaScript можна автоматично будувати складні HTML-структури, наприклад, таблиці. Ось згенерований календар на поточний місяць:</p>
+            
+            <div id="calendar-container"></div>
+        </section>
+
+        <section class="lesson-card">
+            <h2>7. Об'єктна модель браузера (BOM)</h2>
+            <p>JavaScript дозволяє отримувати інформацію про сам браузер та історію переходів. Натисніть кнопку, щоб зчитати ваші дані:</p>
+            
+            <button class="action-btn" onclick="showBrowserInfo()">Аналізувати мій браузер</button>
+            
+            <div class="code-snippet" style="font-size: 13px; margin-top: 15px;">
+                <strong>Звідки ви прийшли:</strong> <span id="referrer-info" style="color: #61dafb;">(чекаю запиту...)</span><br>
+                <strong>Ваш браузер:</strong> <span id="browser-info" style="color: #28a745;">(чекаю запиту...)</span>
+            </div>
+
+            <p>Також ми можемо запускати зворотний відлік часу. Наприклад, для створення повідомлень, що самознищуються:</p>
+            
+            <div id="countdown-window" class="alert-box" style="border-color: #c3e6cb; color: #155724; background-color: #d4edda;">
+                <strong>Секретна порада:</strong> Завжди використовуйте <code>let</code> та <code>const</code> замість <code>var</code> у сучасному коді!
+                <br><br>
+                <em>Цей секрет зникне через: <span id="timer-text" style="font-weight: bold; font-size: 18px;">10</span> секунд.</em>
+            </div>
+            
+            <button class="action-btn outline" onclick="resetCountdown()">Показати секрет ще раз</button>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
